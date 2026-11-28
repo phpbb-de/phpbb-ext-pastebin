@@ -27,59 +27,40 @@ class base_events implements EventSubscriberInterface
 		);
 	}
 
-	/** @var \phpbb\template\template */
-	protected $template;
-
-	/** @var \phpbb\user */
-	protected $user;
-
-	/* @var \phpbb\language\language */
-	protected $language;
-
-	/** @var \phpbb\controller\helper */
-	protected $helper;
-
-	/** @var string */
-	protected $root_path;
-
-	/** @var string */
-	protected $php_ext;
-
 	/**
 	 * Constructor
 	 *
 	 * @param \phpbb\template\template	$template	Template object
 	 * @param \phpbb\controller\helper	$helper 	Helper
-	 * @param \phpbb\user $user
+	 * @param \phpbb\user 				$user
 	 * @param \phpbb\language\language	$language
-	 * @param string			$phpbb_root_path		phpBB root path (community/)
-	 * @param string			$php_ext				php file extension (php)
-	 * @param string			$root_path				php file extension (...phpbb.de/)
+	 * @param string					$root_path
+	 * @param string 					$php_ext
+	 * @param \phpbb\auth\auth 			$auth
 	 */
 	public function __construct(
-		\phpbb\template\template $template,
-		\phpbb\controller\helper $helper,
-		\phpbb\user $user,
-		\phpbb\language\language $language,
-		$root_path,
-		$php_ext
+		protected \phpbb\template\template $template,
+		protected \phpbb\controller\helper $helper,
+		protected \phpbb\user $user,
+		protected \phpbb\language\language $language,
+		protected $root_path,
+		protected $php_ext,
+		protected \phpbb\auth\auth $auth,
 	)
 	{
-		$this->template = $template;
-		$this->root_path = $root_path;
-		$this->helper = $helper;
-		$this->php_ext = $php_ext;
-		$this->user = $user;
-		$this->language = $language;
 	}
 
 	public function page_header_after($event)
 	{
 		$this->language->add_lang('global', 'phpbbde/pastebin');
 
+		$auth_pastebin = ($this->auth->acl_get('u_pastebin_view') || $this->auth->acl_get('u_pastebin_post'));
+
 		$this->template->assign_vars(array(
 				// Main Menu
 				'U_PASTEBIN' => $this->helper->route('phpbbde_pastebin_main_controller'),
+				// Check permission for link
+				'S_AUTH_PASTEBIN' => $auth_pastebin,
 		));
 	}
 

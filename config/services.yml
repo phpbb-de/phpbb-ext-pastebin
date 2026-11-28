@@ -76,6 +76,7 @@ services:
             - '@language'
             - '%core.root_path%'
             - '%core.php_ext%'
+            - '@auth'
         tags:
             - {name: event.listener}
     phpbbde.pastebin.acp_listener:
