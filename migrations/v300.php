@@ -79,7 +79,7 @@ class v300 extends \phpbb\db\migration\migration
 			['Apache'		, 'apache'		, '0'	, ''			, ''			],
 			['BBCode'		, 'bbcode'		, '1'	, ''			, ''			],
 			['Base'			, 'base'		, '0'	, ''			, ''			],
-			['Bash'			, 'bash'		, '1'	, 'sh'			, 'sh'			],
+			['Bash'			, 'bash'		, '0'	, 'sh'			, 'sh'			],
 			['Blade'		, 'blade'		, '0'	, ''			, ''			],
 			['CSS'			, 'css'			, '1'	, 'css'			, 'css'			],
 			['Diff'			, 'diff'		, '1'	, 'diff'		, 'diff'		],
@@ -94,20 +94,22 @@ class v300 extends \phpbb\db\migration\migration
 			['JavaScript'	, 'js'			, '1'	, 'js'			, 'js'			],
 			['JSON'			, 'json'		, '1'	, 'json'		, 'json'		],
 			['Markdown'		, 'markdown'	, '1'	, 'md'			, 'md'			],
-			['Nginx'		, 'nginx'		, '1'	, 'conf'		, 'conf'		],
+			['Nginx'		, 'nginx'		, '0'	, 'conf'		, 'conf'		],
 			['PHP'			, 'php'			, '1'	, 'php'			, 'php'			],
-			['Python'		, 'python'		, '1'	, 'py'			, 'py'			],
+			['Python'		, 'python'		, '0'	, 'py'			, 'py'			],
 			['SCSS'			, 'scss'		, '1'	, 'scss'		, 'scss'		],
 			['SQL'			, 'sql'			, '1'	, 'sql'			, 'sql'			],
-			['Svelte'		, 'svelte'		, '1'	, 'js'			, ''			],
-			['Terminal'		, 'terminal'	, '1'	, ''			, ''			],
+			['Svelte'		, 'svelte'		, '0'	, 'js'			, ''			],
+			['Terminal'		, 'terminal'	, '0'	, ''			, ''			],
 			['Terraform'	, 'terraform'	, '0'	, 'go'			, 'go'			],
 			['Text'			, 'text'		, '1'	, 'txt'			, 'txt'			],
 			['Twig'			, 'twig'		, '1'	, 'twig, html'	, 'twig, html'	],
 			['TypeScript'	, 'ts'			, '0'	, 'ts'			, 'ts'			],
-			['XML'			, 'xml'			, '1'	, 'xml'			, 'xml'			],
+			['XML'			, 'xml'			, '0'	, 'xml'			, 'xml'			],
 			['YAML'			, 'yaml'		, '1'	, 'yml, yaml'	, 'yml, yaml'	],
 		];
+
+		$sql_ary = [];
 
 		foreach ($data as $langs)
 		{

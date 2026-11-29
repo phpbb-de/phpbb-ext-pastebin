@@ -137,7 +137,7 @@ class main
 					USERS_TABLE				=> 'u',
 				],
 				'WHERE'		=> 'pb.snippet_author = u.user_id
-			AND (pb.snippet_secret = 0' . $own_secret . ')',
+			AND (pb.snippet_secret = 0' . (int) $own_secret . ')',
 				'ORDER_BY'	=> 'pb.snippet_time DESC',
 			]);
 			$result = $this->db->sql_query_limit($sql, 20);
