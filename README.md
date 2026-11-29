@@ -74,6 +74,10 @@ You will find these under the "Pastebin" tab within the user or moderator role s
 
 If you find a bug, please report it in the issue tracker: https://github.com/phpbb-de/phpbb-ext-pastebin/issues
 
+## Tests
+
+[![Tests](https://github.com/phpbb-de/phpbb-ext-pastebin/actions/workflows/tests.yml/badge.svg)](https://github.com/phpbb-de/phpbb-ext-pastebin/actions/workflows/tests.yml)
+
 ## License 📜
 
 [GPLv2](license.txt)
