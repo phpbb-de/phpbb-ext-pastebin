@@ -104,7 +104,8 @@ $lang = array_merge($lang, array(
 	'PASTEBIN_SNIPPET_TEXT'				=> 'Your code',
 	'PASTEBIN_SNIPPET_TITLE'				=> 'Title',
 	'PASTEBIN_SNIPPET_CREATION_TIME'		=> 'Entry created on',
-	'PASTEBIN_SNIPPET_PRUNE_TIME'		=> 'Entry will be automatically deleted',
+	'PASTEBIN_SNIPPET_PRUNE_TIME'			=> 'Entry will be automatically deleted',
+	'PASTEBIN_SNIPPET_FILENAME'				=> 'Filename',
 
 	'PASTEBIN_SNIPPET_PLAIN'				=> 'Show simple entry.',
 	'PASTEBIN_SNIPPET_PRUNABLE'			=> 'Entry prunable',

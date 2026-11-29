@@ -141,6 +141,31 @@ class pb_common
 	}
 
 	/**
+	 * Cleans an uploaded filename for storing: no path, no control/problematic chars, max 255 chars
+	 */
+	public function sanitize_filename(string $name): string
+	{
+		// Invalid UTF-8 from the client -> don't store
+		if (!mb_check_encoding($name, 'UTF-8'))
+		{
+			return '';
+		}
+
+		// Strip path parts (some browsers send the full path)
+		$name = preg_replace('#^.*[/\\\\]#u', '', $name) ?? '';
+		// Control characters and characters not allowed in filenames
+		$name = preg_replace('/[\x00-\x1f\x7f:*?"<>|]+/u', '_', $name) ?? '';
+		$name = trim($name);
+
+		if (trim($name, '._ ') === '')
+		{
+			return '';
+		}
+
+		return utf8_substr(utf8_normalize_nfc($name), 0, 255);
+	}
+
+	/**
 	 * Gets only the FIRST file extension of a language from phpbb_pastebin_langs
 	 * (the DB field may contain several, e.g. "html, htm")
 	 */
@@ -160,10 +185,17 @@ class pb_common
 
 	/**
 	 * Builds the download filename:
-	 * stored extension > first extension of the highlighter > txt
+	 * stored filename > title + (stored extension > first extension of the highlighter > txt)
 	 */
-	public function build_download_filename(string $title, string $stored_ext, string $lang_clean): string
+	public function build_download_filename(string $title, string $stored_name, string $stored_ext, string $lang_clean): string
 	{
+		$stored_name = $this->sanitize_filename($stored_name);
+
+		if ($stored_name !== '')
+		{
+			return $stored_name;
+		}
+
 		$ext = $this->sanitize_extension($stored_ext) ?: $this->get_file_extension($lang_clean);
 
 		// Title already ends with the extension (e.g. "index.html") -> don't append twice
