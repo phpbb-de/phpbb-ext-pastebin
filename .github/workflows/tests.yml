@@ -16,8 +16,6 @@ jobs:
     with:
       EXTNAME: phpbbde/pastebin
       PHPBB_BRANCH: '3.3.x'
-      EPV: 1
-      SNIFF: 1
       PRIMARY_PHP_VERSION: '8.4'
       PHP_VERSION_MATRIX: '["8.4", "8.5", "8.6"]'
       RUN_MYSQL_JOBS: 0
