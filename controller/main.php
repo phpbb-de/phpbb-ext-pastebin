@@ -248,6 +248,7 @@ class main
 				$filedata = $this->request->file('fileupload');
 
 				$snippet_file_ext = '';
+				$snippet_file_name = '';
 
 				if (!empty($filedata) && $filedata['name'] != 'none' && trim($filedata['name']))
 				{
@@ -266,6 +267,8 @@ class main
 					{
 						// Extension of the original filename (already checked against the allowed extensions)
 						$snippet_file_ext = $this->pb_common->sanitize_extension((string) $file->get('extension'));
+						// The filename needs to be checked, too
+						$snippet_file_name = $this->pb_common->sanitize_filename((string) $file->get('uploadname'));
 						// Well, ugly solutions work, too
 						$snippet_contents = @file_get_contents($file->get('filename'));
 						// Check for UTF-8 encoding; because utf8_convert_message() will destroy utf8-characters in UTF-8 documents
@@ -339,6 +342,7 @@ class main
 							'snippet_prune_on'	=> $data['snippet_prunable'] ? $this->pb_common->calculate_prune_on($prune_amount, $prune_unit) : 0,
 							'snippet_hash'		=> $snippet_hash,
 							'snippet_file_ext'	=> $snippet_file_ext,
+							'snippet_file_name'	=> $snippet_file_name,
 					);
 
 					// Okay, captcha, your job is done.
@@ -401,6 +405,7 @@ class main
 						'SNIPPET_AUTHOR_FULL'	=> get_username_string('full', $data['user_id'], $data['username'], $data['user_colour']),
 						'SNIPPET_DATE'			=> $this->user->format_date($data['snippet_time']),
 						'SNIPPET_SECRET'		=> $data['snippet_secret'],
+						'SNIPPET_FILENAME'		=> $data['snippet_file_name'],
 
 						'HIGHLIGHT_SELECT_MOD' => $this->pb_common->highlight_select((string) $data['snippet_highlight']),
 						'DOWNLOAD_SNIPPET_EXPLAIN'	=> $this->language->lang('PASTEBIN_DOWNLOAD_SNIPPET_EXPLAIN', '<a href="' . $snippet_download_url . '">', '</a>'),
@@ -428,6 +433,7 @@ class main
 					// Re-convert the title back from the DB
 					$filename = $this->pb_common->build_download_filename(
 						htmlspecialchars_decode((string) $data['snippet_title'], ENT_QUOTES),
+						(string) ($data['snippet_file_name'] ?? ''),
 						(string) ($data['snippet_file_ext'] ?? ''),
 						(string) $data['snippet_highlight']
 					);

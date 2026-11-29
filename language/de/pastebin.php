@@ -111,6 +111,7 @@ $lang = array_merge($lang, array(
 	'PASTEBIN_SNIPPET_PRUNABLE_EXPLAIN'	=> 'Wenn diese Option deaktiviert ist, wird der Eintrag nicht in die monatlich automatisch zu löschenden Einträge aufgenommen.',
 	'PASTEBIN_SNIPPET_SUBMITTED'		=> 'Dein Eintrag wurde erfolgreich erstellt.',
 	'PASTEBIN_SNIPPET_SAVE'				=> 'Änderungen speichern',
+	'PASTEBIN_SNIPPET_FILENAME'			=> 'Dateiname',
 
 	'PASTEBIN_UNIT_DAYS'						=> 'Tage',
 	'PASTEBIN_UNIT_WEEKS'						=> 'Wochen',

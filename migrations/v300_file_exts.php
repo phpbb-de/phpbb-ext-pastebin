@@ -24,6 +24,7 @@ class v300_file_exts extends \phpbb\db\migration\migration
 			'add_columns' => [
 				$this->table_prefix . 'pastebin' => [
 					'snippet_file_ext' => ['VCHAR:16', ''],
+					'snippet_file_name' => ['VCHAR_UNI:255', ''],
 				],
 			],
 		];
