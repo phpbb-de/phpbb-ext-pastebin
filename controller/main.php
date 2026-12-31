@@ -155,6 +155,7 @@ class main
 		$mode			= $this->request->variable('mode', '');
 		$snippet_id		= $this->request->variable('s', 0);
 		$submit			= $this->request->is_set_post('submit');
+		$snippet 		= null;
 
 		if (in_array($mode, array('view', 'download', 'moderate', 'edit_snippet')))
 		{
@@ -229,7 +230,10 @@ class main
 			'S_AUTH_POST'	=> ($this->auth->acl_get('u_pastebin_post')) ? true : false,
 		));
 		// Check for auth, which is needed several times
-		$auth_edit = ($this->auth->acl_get('m_pastebin_edit') || ($this->auth->acl_get('u_pastebin_edit') && $this->user->data['user_id'] == $snippet['snippet_author']));
+		$auth_edit = $this->auth->acl_get('m_pastebin_edit')
+					|| ($snippet !== null
+					&& $this->auth->acl_get('u_pastebin_edit')
+					&& $this->user->data['user_id'] == $snippet['snippet_author']);
 
 		// Now let's decide what to do
 		switch ($mode)

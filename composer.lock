@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "79dd1ca2bb71c61ad51a03ee0b95c6f5",
+    "content-hash": "b838a95c87e0cc653f649403d3ddf971",
     "packages": [
         {
             "name": "easybook/geshi",
@@ -53,7 +53,8 @@
             "support": {
                 "source": "https://github.com/easybook/geshi/tree/master"
             },
-            "time": "2018-04-20T18:19:44+00:00"
+            "time": "2018-04-20T18:19:44+00:00",
+            "published-time": "2018-04-20T18:20:53+00:00"
         }
     ],
     "packages-dev": [],
@@ -69,5 +70,5 @@
     "platform-overrides": {
         "php": "5.6"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
