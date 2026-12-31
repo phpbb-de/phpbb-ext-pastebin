@@ -3,15 +3,15 @@
 	"type": "phpbb-extension",
 	"description": "Provides a pastebin including syntax highlighting",
 	"homepage": "https://www.phpbb.de/community/",
-	"version": "2.0.8",
-	"time": "2023-11-25",
+	"version": "2.0.9",
+	"time": "2026-12-31",
 	"license": "GPL-2.0-only",
 	"authors": [
 		{
 			"name": "Martin Beckmann",
 			"email": "gn#36@phpbb.de",
 			"homepage": "https://www.phpbb.de/",
-			"role": "Lead Developer"
+			"role": "Former Lead Developer"
 		},
 		{
 			"name": "Christian Schnegelberger",
